@@ -1,0 +1,30 @@
+# Commercial game assets & extraction workspace (NOT redistributed)
+dist_assets/
+raw_test/
+main/
+system/
+tmin01_s_667.png
+
+# Third-party extraction & compiler binaries
+tools/GARbro/
+tools/KrkrExtract/
+tools/zig/
+tools/GARbro-Mod-*.zip
+
+# Build outputs & caches
+.falcon_/
+.falcon_tmp/
+*.amr
+native/atri_selftest
+native/stubs-aarch64/
+
+# Local certificates & secrets
+tools/cam_server/cert.pfx
+*.pfx
+*.pem
+*.key
+AccessToken/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db

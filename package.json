@@ -1,0 +1,31 @@
+{
+  "name": "atri-x6pro",
+  "appName": "ATRI",
+  "appid": "8002026122600001",
+  "version": "1.4.0",
+  "icon": "app_icon.png",
+  "description": "ATRI -My Dear Moments- 有道词典笔 X6 Pro 完整移植版（共 34 章）",
+  "quickjs": {
+    "version": "20200705",
+    "bigNum": false
+  },
+  "simulator": {
+    "path": "",
+    "page": ""
+  },
+  "single-js-bundle": false,
+  "scripts": {
+    "build": "node aiot-vue-cli/src/cli.js -q -p"
+  },
+  "keywords": [
+    "youdao",
+    "dictionary-pen",
+    "falcon",
+    "miniapp",
+    "atri",
+    "visual-novel"
+  ],
+  "dependencies": {
+    "falcon-ui": "1.0.3"
+  }
+}
