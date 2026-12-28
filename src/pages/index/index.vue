@@ -35,7 +35,7 @@
             </div>
           </div>
 
-          <!-- 次级操作行：4 键 -->
+          <!-- 次级操作行：5 键 -->
           <div class="at-trow-bot">
             <div class="at-tbtn-sec-q" @click="onOpenChapters">
               <text class="at-tbtn-sec-t">章节选择</text>
@@ -45,6 +45,9 @@
             </div>
             <div class="at-tbtn-sec-q" @click="onOpenConfigFromTitle">
               <text class="at-tbtn-sec-t">系统设置</text>
+            </div>
+            <div class="at-tbtn-sponsor-q" @click="onOpenSponsorFromTitle">
+              <text class="at-tbtn-sponsor-t">赞助作者</text>
             </div>
             <div class="at-tbtn-exit-q" @click="onExitApp">
               <text class="at-tbtn-exit-t">退出游戏</text>
@@ -291,6 +294,31 @@
       </div>
     </div>
 
+    <!-- ==================== 7. 赞助作者弹窗 (v-if + hidePlane) ==================== -->
+    <div v-if="view === 'sponsor'" class="at-modal-root">
+      <div class="at-modal-top">
+        <div class="at-sp-bar at-sp-bar-gold"></div>
+        <text class="at-modal-title">赞助作者</text>
+        <text class="at-modal-sub">微信赞赏码</text>
+        <div class="at-dlg-spacer"></div>
+        <div class="at-back-btn" @click="onCloseModal">
+          <text class="at-back-t">返回</text>
+        </div>
+      </div>
+      <div class="at-sponsor-body">
+        <div class="at-sponsor-qr-box">
+          <image class="at-sponsor-qr" :src="imgSponsorQr" :width="200" :height="200"></image>
+        </div>
+        <div class="at-sponsor-info">
+          <text class="at-sponsor-quote">“你的赞助是我更新的动力”</text>
+          <text class="at-sponsor-author">-56 的赞赏码</text>
+          <div class="at-sponsor-divider"></div>
+          <text class="at-sponsor-tip">请使用微信扫描左侧赞赏码</text>
+          <text class="at-sponsor-note">感谢支持，点击右上角返回主界面</text>
+        </div>
+      </div>
+    </div>
+
   </div>
 </template>
 
@@ -298,6 +326,7 @@
 import imgTitleArt from '../../assets/title_art.png';
 import imgTitleBanner from '../../assets/title_banner.png';
 import imgDialogWave from '../../assets/dialog_wave.png';
+import imgSponsorQr from '../../assets/sponsor_qr.png';
 import * as native from '../../services/native.js';
 import {
   SLOT_COUNT,
@@ -336,6 +365,7 @@ export default {
       imgTitleArt,
       imgTitleBanner,
       imgDialogWave,
+      imgSponsorQr,
 
       view: 'title',
       prevView: 'title',
@@ -1088,6 +1118,12 @@ export default {
       this.view = 'config';
     },
 
+    onOpenSponsorFromTitle() {
+      this.prevView = 'title';
+      native.hidePlane();
+      this.view = 'sponsor';
+    },
+
     onExitApp() {
       this._clearAllTimers();
       native.stopEngineSync();
@@ -1542,7 +1578,7 @@ export default {
 }
 
 .at-tbtn-sec-q {
-  width: 102px;
+  width: 82px;
   height: 38px;
   border-radius: 8px;
   background-color: @atri-bg-card;
@@ -1564,8 +1600,31 @@ export default {
   text-align: center;
 }
 
+.at-tbtn-sponsor-q {
+  width: 82px;
+  height: 38px;
+  border-radius: 8px;
+  background-color: #2B2418;
+  border-width: 1px;
+  border-color: rgba(242, 201, 125, 0.72);
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.at-tbtn-sponsor-q:active {
+  opacity: 0.75;
+}
+
+.at-tbtn-sponsor-t {
+  font-size: 13px;
+  line-height: 18px;
+  color: @atri-gold;
+  text-align: center;
+}
+
 .at-tbtn-exit-q {
-  width: 102px;
+  width: 82px;
   height: 38px;
   border-radius: 8px;
   background-color: #10243A;
@@ -2562,5 +2621,81 @@ export default {
 .at-cfg-chip-t-on {
   color: @atri-gold;
   font-weight: 600;
+}
+
+/* ---------------- 赞助作者弹窗 ---------------- */
+.at-sponsor-body {
+  width: 960px;
+  height: 228px;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  background-color: @atri-bg-deep;
+}
+
+.at-sponsor-qr-box {
+  width: 214px;
+  height: 214px;
+  border-radius: 10px;
+  background-color: #FFFFFF;
+  border-width: 1px;
+  border-color: @atri-gold;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.at-sponsor-qr {
+  width: 200px;
+  height: 200px;
+}
+
+.at-sponsor-info {
+  width: 340px;
+  margin-left: 36px;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.at-sponsor-quote {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+  color: @atri-gold;
+}
+
+.at-sponsor-author {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 22px;
+  color: @atri-cyan-bright;
+}
+
+.at-sponsor-divider {
+  width: 280px;
+  height: 1px;
+  margin-top: 14px;
+  margin-bottom: 14px;
+  background-color: rgba(140, 228, 255, 0.25);
+}
+
+.at-sponsor-tip {
+  font-size: 13px;
+  line-height: 20px;
+  color: @atri-text;
+}
+
+.at-sponsor-note {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 18px;
+  color: @atri-text-dim;
 }
 </style>
